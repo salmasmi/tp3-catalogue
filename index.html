@@ -16,15 +16,69 @@
 </head>
 
 <body>
-      
+
 <main id="app">
 
     <h1>{{ titre }}</h1>
 
+    <div class="filtres">
+
+     <input
+        v-model="recherche"
+        type="search"
+        placeholder="Rechercher"
+        aria-label="Rechercher"
+     >
+
+     <select
+        v-model="categorie"
+        aria-label="Catégorie"
+     >
+
+        <option value="toutes">
+            Toutes les catégories
+        </option>
+
+        <option value="Informatique">
+            Informatique
+        </option>
+
+        <option value="Audio">
+            Audio
+        </option>
+
+        <option value="Accessoires">
+            Accessoires
+        </option>
+
+     </select>
+
+    <label>
+
+        <input
+            v-model="enStock"
+            type="checkbox"
+        >
+
+        En stock uniquement
+
+    </label>
+
+</div>
+
+<p>
+    {{ produitsFiltres.length }} produit(s)
+    sur {{ produits.length }}
+</p>
+
+
     <div class="grille">
+        <p v-if="produitsFiltres.length === 0">
+                 Aucun produit ne correspond à ces filtres.
+        </p>
 
         <article
-           v-for="p in produits"
+           v-for="p in produitsFiltres"
            :key="p.id"
            class="carte"
            :class="{ rupture: p.stock === 0 }"
@@ -134,13 +188,44 @@ data() {
                 stock: 10
             }
 
-        ]
+        ],
+        recherche: '',
 
+        categorie: 'toutes',
+
+        enStock: false,
     };
 
 },
 
+computed: {
+
+    produitsFiltres() {
+
+        const texte = this.recherche.trim().toLowerCase();
+
+        return this.produits.filter((p) =>
+
+            p.nom.toLowerCase().includes(texte)
+
+            && (
+                this.categorie === 'toutes'
+                || p.categorie === this.categorie
+            )
+
+            && (
+                !this.enStock
+                || p.stock > 0
+            )
+
+        );
+
+    },
+
+},
+
         }).mount('#app');
+        
 
     </script>
 
