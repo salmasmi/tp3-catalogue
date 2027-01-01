@@ -23,6 +23,22 @@
 
     <div class="filtres">
 
+        <select v-model="tri" aria-label="Trier par">
+
+    <option value="nom">
+        Trier par nom
+    </option>
+
+    <option value="prix">
+        Trier par prix
+    </option>
+
+       </select>
+
+       <button @click="reinitialiser">
+           Réinitialiser
+       </button>
+
      <input
         v-model="recherche"
         type="search"
@@ -57,6 +73,7 @@
 
         <input
             v-model="enStock"
+            tri: 'nom' ,
             type="checkbox"
         >
 
@@ -200,27 +217,54 @@ data() {
 
 computed: {
 
-    produitsFiltres() {
+methods: {
 
-        const texte = this.recherche.trim().toLowerCase();
+    reinitialiser() {
 
-        return this.produits.filter((p) =>
+        this.recherche = '';
 
-            p.nom.toLowerCase().includes(texte)
+        this.categorie = 'toutes';
 
-            && (
-                this.categorie === 'toutes'
-                || p.categorie === this.categorie
-            )
+        this.enStock = false;
 
-            && (
-                !this.enStock
-                || p.stock > 0
-            )
-
-        );
+        this.tri = 'nom';
 
     },
+
+},
+
+produitsFiltres() {
+
+    const texte = this.recherche.trim().toLowerCase();
+
+    const liste = this.produits.filter((p) =>
+
+        p.nom.toLowerCase().includes(texte)
+
+        && (
+            this.categorie === 'toutes'
+            || p.categorie === this.categorie
+        )
+
+        && (
+            !this.enStock
+            || p.stock > 0
+        )
+
+    );
+
+    if (this.tri === 'prix') {
+
+        return liste.sort((a, b) => a.prix - b.prix);
+
+    }
+
+    return liste.sort((a, b) =>
+        a.nom.localeCompare(b.nom)
+    );
+
+},
+
 
 },
 
