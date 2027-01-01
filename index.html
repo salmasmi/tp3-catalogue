@@ -3,6 +3,7 @@
 <html lang="fr">
 
 <head>
+
     <meta charset="utf-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,316 +18,263 @@
 
 <body>
 
-<main id="app">
+    <main id="app">
 
-    <h1>{{ titre }}</h1>
+        <h1>{{ titre }}</h1>
 
-    <div class="filtres">
+        <div class="filtres">
 
-        <select v-model="tri" aria-label="Trier par">
+            <input
+                v-model="recherche"
+                type="search"
+                placeholder="Rechercher"
+                aria-label="Rechercher"
+            >
 
-    <option value="nom">
-        Trier par nom
-    </option>
+            <select v-model="categorie">
 
-    <option value="prix">
-        Trier par prix
-    </option>
+                <option value="toutes">
+                    Toutes les catégories
+                </option>
 
-       </select>
+                <option value="Informatique">
+                    Informatique
+                </option>
 
-       <button @click="reinitialiser">
-           Réinitialiser
-       </button>
+                <option value="Audio">
+                    Audio
+                </option>
 
-     <input
-        v-model="recherche"
-        type="search"
-        placeholder="Rechercher"
-        aria-label="Rechercher"
-     >
+                <option value="Accessoires">
+                    Accessoires
+                </option>
 
-     <select
-        v-model="categorie"
-        aria-label="Catégorie"
-     >
+            </select>
 
-        <option value="toutes">
-            Toutes les catégories
-        </option>
+            <label>
 
-        <option value="Informatique">
-            Informatique
-        </option>
+                <input
+                    v-model="enStock"
+                    type="checkbox"
+                >
 
-        <option value="Audio">
-            Audio
-        </option>
+                En stock uniquement
 
-        <option value="Accessoires">
-            Accessoires
-        </option>
+            </label>
 
-     </select>
+            <select v-model="tri">
 
-    <label>
+                <option value="nom">
+                    Trier par nom
+                </option>
 
-        <input
-            v-model="enStock"
-            tri: 'nom' ,
-            type="checkbox"
-        >
+                <option value="prix">
+                    Trier par prix
+                </option>
 
-        En stock uniquement
+            </select>
 
-    </label>
+            <button @click="reinitialiser">
+                Réinitialiser
+            </button>
 
-</div>
+        </div>
 
-<p>
-    {{ produitsFiltres.length }} produit(s)
-    sur {{ produits.length }}
-</p>
-
-
-    <div class="grille">
-        <p v-if="produitsFiltres.length === 0">
-                 Aucun produit ne correspond à ces filtres.
+        <p>
+            {{ produitsFiltres.length }} produit(s)
+            sur {{ produits.length }}
         </p>
 
-        <article
-           v-for="p in produitsFiltres"
-           :key="p.id"
-           class="carte"
-           :class="{ rupture: p.stock === 0 }"
-        >
+        <div class="grille">
 
-            <h2>{{ p.nom }}</h2>
-
-            <p>{{ p.categorie }}</p>
-
-            <p class="prix">{{ p.prix }} DH</p>
-
-            <p v-if="p.stock > 0">
-               En stock : {{ p.stock }}
-            </p>
-
-            <p v-else>
-               Rupture de stock
-            </p>
-
-            <button
-               :disabled="p.stock === 0"
-               @click="ajouter(p)"
+            <article
+                v-for="p in produitsFiltres"
+                :key="p.id"
+                class="carte"
+                :class="{ rupture: p.stock === 0 }"
             >
-    Ajouter au panier
-</button>
 
-        </article>
+                <h2>{{ p.nom }}</h2>
 
-    </div>
+                <p>{{ p.categorie }}</p>
 
-</main>
+                <p class="prix">
+                    {{ p.prix }} DH
+                </p>
 
-<section class="panier">
+                <p v-if="p.stock > 0">
+                    En stock : {{ p.stock }}
+                </p>
 
-    <h2>
-        Panier : {{ panier.length }} article(s)
-    </h2>
+                <p v-else>
+                    Rupture de stock
+                </p>
 
-    <p>
-        Total : {{ total }} DH
-    </p>
+                <button
+                    :disabled="p.stock === 0"
+                    @click="ajouter(p)"
+                >
+                    Ajouter au panier
+                </button>
 
-    <p v-show="total >= 1000">
-        Livraison gratuite !
-    </p>
+            </article>
 
-    <button @click="vider">
-        Vider le panier
-    </button>
+        </div>
 
-</section>
+        <p v-if="produitsFiltres.length === 0">
+            Aucun produit ne correspond à ces filtres.
+        </p>
+
+        <section class="panier">
+
+            <h2>
+                Panier : {{ panier.length }} article(s)
+            </h2>
+
+            <p>
+                Total : {{ total }} DH
+            </p>
+
+            <p v-show="total >= 1000">
+                Livraison gratuite !
+            </p>
+
+            <button @click="vider">
+                Vider le panier
+            </button>
+
+        </section>
+
+    </main>
 
     <script>
 
         Vue.createApp({
 
-data() {
+            data() {
 
-    return {
-        panier: [],
+                return {
 
-        titre: 'Mini catalogue',
+                    titre: 'Mini catalogue',
 
-        produits: [
+                    produits: [
 
-            {
-                id: 1,
-                nom: 'Clavier mécanique',
-                categorie: 'Informatique',
-                prix: 450,
-                stock: 12
+                        { id: 1, nom: 'Clavier mécanique', categorie: 'Informatique', prix: 450, stock: 12 },
+
+                        { id: 2, nom: 'Casque audio', categorie: 'Audio', prix: 600, stock: 0 },
+
+                        { id: 3, nom: 'Souris sans fil', categorie: 'Informatique', prix: 120, stock: 20 },
+
+                        { id: 4, nom: 'Écouteurs Bluetooth', categorie: 'Audio', prix: 250, stock: 15 },
+
+                        { id: 5, nom: 'Tapis de souris', categorie: 'Accessoires', prix: 80, stock: 0 },
+
+                        { id: 6, nom: 'Écran PC', categorie: 'Informatique', prix: 1800, stock: 5 },
+
+                        { id: 7, nom: 'Microphone USB', categorie: 'Audio', prix: 350, stock: 8 },
+
+                        { id: 8, nom: 'Clé USB 64 Go', categorie: 'Accessoires', prix: 100, stock: 25 },
+
+                        { id: 9, nom: 'Webcam HD', categorie: 'Informatique', prix: 300, stock: 10 }
+
+                    ],
+
+                    recherche: '',
+
+                    categorie: 'toutes',
+
+                    enStock: false,
+
+                    tri: 'nom',
+
+                    panier: []
+
+                };
+
             },
 
-            {
-                id: 2,
-                nom: 'Casque audio',
-                categorie: 'Audio',
-                prix: 600,
-                stock: 0
+            computed: {
+
+                produitsFiltres() {
+
+                    const texte = this.recherche.trim().toLowerCase();
+
+                    const liste = this.produits.filter((p) =>
+
+                        p.nom.toLowerCase().includes(texte)
+
+                        && (
+                            this.categorie === 'toutes'
+                            || p.categorie === this.categorie
+                        )
+
+                        && (
+                            !this.enStock
+                            || p.stock > 0
+                        )
+
+                    );
+
+                    if (this.tri === 'prix') {
+
+                        return liste.sort((a, b) => a.prix - b.prix);
+
+                    }
+
+                    return liste.sort((a, b) =>
+                        a.nom.localeCompare(b.nom)
+                    );
+
+                },
+
+                total() {
+
+                    return this.panier.reduce(
+                        (somme, p) => somme + p.prix,
+                        0
+                    );
+
+                }
+
             },
 
-            {
-                id: 3,
-                nom: 'Souris sans fil',
-                categorie: 'Informatique',
-                prix: 120,
-                stock: 20
-            },
+            methods: {
 
-            {
-                id: 4,
-                nom: 'Écouteurs Bluetooth',
-                categorie: 'Audio',
-                prix: 250,
-                stock: 15
-            },
+                reinitialiser() {
 
-            {
-                id: 5,
-                nom: 'Tapis de souris',
-                categorie: 'Accessoires',
-                prix: 80,
-                stock: 0
-            },
+                    this.recherche = '';
 
-            {
-                id: 6,
-                nom: 'Écran PC',
-                categorie: 'Informatique',
-                prix: 1800,
-                stock: 5
-            },
+                    this.categorie = 'toutes';
 
-            {
-                id: 7,
-                nom: 'Microphone USB',
-                categorie: 'Audio',
-                prix: 350,
-                stock: 8
-            },
+                    this.enStock = false;
 
-            {
-                id: 8,
-                nom: 'Clé USB 64 Go',
-                categorie: 'Accessoires',
-                prix: 100,
-                stock: 25
-            },
+                    this.tri = 'nom';
 
-            {
-                id: 9,
-                nom: 'Webcam HD',
-                categorie: 'Informatique',
-                prix: 300,
-                stock: 10
+                },
+
+                ajouter(p) {
+
+                    p.stock--;
+
+                    this.panier.push(p);
+
+                },
+
+                vider() {
+
+                    for (const p of this.panier) {
+
+                        p.stock++;
+
+                    }
+
+                    this.panier = [];
+
+                }
+
             }
 
-        ],
-        recherche: '',
-
-        categorie: 'toutes',
-
-        enStock: false,
-    };
-
-},
-
-computed: {
-
-methods: {
-
-    
-vider() {
-
-    for (const p of this.panier) {
-
-        p.stock++;
-
-    }
-
-    this.panier = [];
-
-},
-
-
-    total() {
-
-    return this.panier.reduce(
-        (somme, p) => somme + p.prix,
-        0
-    );
-
-},
-    reinitialiser() {
-
-        this.recherche = '';
-
-        this.categorie = 'toutes';
-
-        this.enStock = false;
-
-        this.tri = 'nom';
-
-    },
-    ajouter(p) {
-
-        p.stock--;
-
-        this.panier.push(p);
-
-    },
-
-},
-
-produitsFiltres() {
-
-    const texte = this.recherche.trim().toLowerCase();
-
-    const liste = this.produits.filter((p) =>
-
-        p.nom.toLowerCase().includes(texte)
-
-        && (
-            this.categorie === 'toutes'
-            || p.categorie === this.categorie
-        )
-
-        && (
-            !this.enStock
-            || p.stock > 0
-        )
-
-    );
-
-    if (this.tri === 'prix') {
-
-        return liste.sort((a, b) => a.prix - b.prix);
-
-    }
-
-    return liste.sort((a, b) =>
-        a.nom.localeCompare(b.nom)
-    );
-
-},
-
-
-},
-
         }).mount('#app');
-        
 
     </script>
 
