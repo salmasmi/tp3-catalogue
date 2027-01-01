@@ -1,50 +1,249 @@
 
-body {
-    font-family: system-ui, sans-serif;
+/* ================================
+   1. Réinitialisation générale
+================================ */
+
+* {
     margin: 0;
-    color: #1f2430;
-    background: #f6f7f9;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-main {
-    max-width: 64rem;
-    margin: 0 auto;
-    padding: 1rem;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f5f9;
+    color: #1e293b;
+    line-height: 1.6;
 }
+
+/* ================================
+   2. Conteneur principal
+================================ */
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 35px 20px;
+}
+
+/* ================================
+   3. Titre principal
+================================ */
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+    color: #0f2e57;
+    margin-bottom: 30px;
+}
+
+/* ================================
+   4. Zone de recherche et filtres
+================================ */
 
 .filtres {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 15px;
     align-items: center;
+    justify-content: center;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
 }
+
+input,
+select {
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+input:focus,
+select:focus {
+    border-color: #0f2e57;
+}
+
+.filtres label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+}
+
+/* ================================
+   5. Nombre de produits
+================================ */
+
+main > p {
+    margin: 15px 0;
+    color: #64748b;
+}
+
+/* ================================
+   6. Grille des produits
+================================ */
 
 .grille {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+    margin-top: 20px;
 }
+
+/* ================================
+   7. Carte de produit
+================================ */
 
 .carte {
-    background: #fff;
-    border-radius: 0.75rem;
-    padding: 1rem;
-    border: 2px solid transparent;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
-.carte.rupture {
-    border-color: #c62828;
-    background: #fdf3f3;
+.carte:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
 }
+
+.carte h2 {
+    font-size: 20px;
+    color: #0f2e57;
+    margin-bottom: 12px;
+}
+
+.carte p {
+    margin-bottom: 10px;
+    color: #64748b;
+}
+
+/* ================================
+   8. Prix du produit
+================================ */
 
 .prix {
-    font-size: 1.3rem;
+    font-size: 23px;
+    font-weight: bold;
+    color: #c2570c !important;
+    margin: 15px 0;
+}
+
+/* ================================
+   9. Produits en rupture de stock
+================================ */
+
+.carte.rupture {
+    border: 2px solid #d93025;
+    background: #fffafa;
+}
+
+.carte.rupture p {
+    color: #d93025;
+}
+
+/* ================================
+   10. Boutons
+================================ */
+
+button {
+    border: none;
+    background: #0f2e57;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background: #1e4b7d;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    background: #a0a8b3;
+    cursor: not-allowed;
+}
+
+/* ================================
+   11. Panier
+================================ */
+
+.panier {
+    background: white;
+    border-left: 5px solid #0f2e57;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 35px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.panier h2 {
+    color: #0f2e57;
+    margin-bottom: 15px;
+}
+
+.panier p {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+.panier button {
+    background: #d93025;
+    margin-top: 10px;
+}
+
+.panier button:hover {
+    background: #a91f18;
+}
+
+/* ================================
+   12. Message aucun produit
+================================ */
+
+.grille + p {
+    text-align: center;
+    padding: 25px;
+    color: #d93025;
     font-weight: bold;
 }
 
-.panier {
-    background: #e8f5ee;
-    border-radius: 0.75rem;
-    padding: 1rem;
-    margin-top: 1rem;
+/* ================================
+   13. Responsive Design
+================================ */
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .filtres {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filtres input,
+    .filtres select {
+        width: 100%;
+    }
+
+    .grille {
+        grid-template-columns: 1fr;
+    }
+
 }
