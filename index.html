@@ -16,8 +16,7 @@
 </head>
 
 <body>
-
-    
+      
 <main id="app">
 
     <h1>{{ titre }}</h1>
@@ -25,9 +24,10 @@
     <div class="grille">
 
         <article
-            v-for="p in produits"
-            :key="p.id"
-            class="carte"
+           v-for="p in produits"
+           :key="p.id"
+           class="carte"
+           :class="{ rupture: p.stock === 0 }"
         >
 
             <h2>{{ p.nom }}</h2>
@@ -35,6 +35,14 @@
             <p>{{ p.categorie }}</p>
 
             <p class="prix">{{ p.prix }} DH</p>
+
+            <p v-if="p.stock > 0">
+               En stock : {{ p.stock }}
+            </p>
+
+            <p v-else>
+               Rupture de stock
+            </p>
 
         </article>
 
